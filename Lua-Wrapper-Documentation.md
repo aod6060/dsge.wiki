@@ -426,28 +426,52 @@ If false the point the icon with be visible and the pointer will not be bound by
 "toggleGrab" this will allow input grab to be toggle. I uses this quite a bit in demo's. 
 
 ### Input.isInputMappingReleased(map:string) -> boolean
+"isInputMappingReleased" function check if a given input map is released. If it is released it will return true.
+For other cased it will return false.
 
 ### Input.isInputMappingPressedOnce(map:string) -> boolean
+"isInputMappingReleased" function check if a given input map is pressed once. If it is pressed once it will return true.
+For other cased it will return false.
 
 ### Input.isInputMappingPressed(map:string) -> boolean
+"isInputMappingReleased" function check if a given input map is pressed. If it is pressed it will return true.
+For other cased it will return false.
 
 ### Input.isInputMappingReleasedOnce(map:string) -> boolean
+"isInputMappingReleased" function check if a given input map is released once. If it is released once it will return true.
+For other cased it will return false.
 
 ### Input.getInputMappingAxisReleased(negative_map:string, positive_map:string) -> number
+"getInputMappingAxisReleased" function will check between 2 different input maps negative and positive map are released.
+If negative is released and positive isn't then return -1. If negative isn't and positive is released then return 1. If they
+both aren't released or they are released return 0.
 
 ### Input.getInputMappingAxisPressedOnce(negative_map:string, positive_map:string) -> number
+"getInputMappingAxisPressedOnce" function will check between 2 different input maps negative and positive map are pressed once.
+If negative is pressed once and positive isn't then return -1. If negative isn't and positive is pressed once then return 1. If they
+both aren't pressed once or they are pressed once return 0.
 
 ### Input.getInputMappingAxisPressed(negative_map:string, positive_map:string) -> number
+"getInputMappingAxisPressed" function will check between 2 different input maps negative and positive map are pressed.
+If negative is pressed and positive isn't then return -1. If negative isn't and positive is pressed then return 1. If they
+both aren't pressed or they are pressed return 0.
 
 ### Input.getInputMappingAxisReleasedOnce(negative_map:string, positive_map:string) -> number
+"getInputMappingAxisReleasedOnce" function will check between 2 different input maps negative and positive map are released once.
+If negative is released once and positive isn't then return -1. If negative isn't and positive is released once then return 1. If they
+both aren't released once or they are released once return 0.
 
 ### Input.getInputMappingValueReleased(map:string) -> number
+"getInputMappingValueReleased" function will return a number between 0 -> 1 if the mapping is released.
 
 ### Input.getInputMappingValuePressedOnce(map:string) -> number
+"getInputMappingValuePressedOnce" function will return a number between 0 -> 1 if the mapping is pressed once.
 
 ### Input.getInputMappingValuePressed(map:string) -> number
+"getInputMappingValuePressed" function will return a number between 0 -> 1 if the mapping is pressed.
 
 ### Input.getInputMappingValueReleasedOnce(map:string) -> number
+"getInputMappingValueReleasedOnce" function will return a number between 0 -> 1 if the mapping is released once.
 
 ## Gamepad
 
