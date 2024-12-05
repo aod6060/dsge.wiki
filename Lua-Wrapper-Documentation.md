@@ -345,86 +345,109 @@ but for now I'm only supporting 3 button mouse.
 The input interface contains all input functions that a user (game developer) can use in a lua script.
 
     interface Input
-        isKeyReleased() -> boolean
-        isKeyPressedOnce() -> boolean
-        isKeyPressed() -> boolean
-        isKeyReleasedOnce() -> boolean
-        isMouseButtonReleased() -> boolean
-        isMouseButtonPressedOnce() -> boolean
-        isMouseButtonPressed() -> boolean
-        isMouseButtonReleasedOnce() -> boolean
+        isKeyReleased(key:Keyboard) -> boolean
+        isKeyPressedOnce(key:Keyboard) -> boolean
+        isKeyPressed(key:Keyboard) -> boolean
+        isKeyReleasedOnce(key:Keyboard) -> boolean
+        isMouseButtonReleased(mb:MouseButtons) -> boolean
+        isMouseButtonPressedOnce(mb:MouseButtons) -> boolean
+        isMouseButtonPressed(mb:MouseButtons) -> boolean
+        isMouseButtonReleasedOnce(mb:MouseButtons) -> boolean
         getPosition() -> [number, number]
         getRelative() -> [number, number]
         getMouseWheel() -> [number, number]
-        setGrab() -> void
+        setGrab(grab:bool) -> void
         getGrab() -> boolean
         toggleGrab() -> void
-        isInputMappingReleased() -> boolean
-        isInputMappingPressedOnce() -> boolean
-        isInputMappingPressed() -> boolean
-        isInputMappingReleasedOnce() -> boolean
-        getInputMappingAxisReleased() -> number
-        getInputMappingAxisPressedOnce() -> number
-        getInputMappingAxisPressed() -> number
-        getInputMappingAxisReleasedOnce() -> number
-        getInputMappingValueReleased() -> number
-        getInputMappingValuePressedOnce() -> number
-        getInputMappingValuePressed() -> number
-        getInputMappingValueReleasedOnce() -> number
+        isInputMappingReleased(map:string) -> boolean
+        isInputMappingPressedOnce(map:string) -> boolean
+        isInputMappingPressed(map:string) -> boolean
+        isInputMappingReleasedOnce(map:string) -> boolean
+        getInputMappingAxisReleased(negative_map:string, positive_map:string) -> number
+        getInputMappingAxisPressedOnce(negative_map:string, positive_map:string) -> number
+        getInputMappingAxisPressed(negative_map:string, positive_map:string) -> number
+        getInputMappingAxisReleasedOnce(negative_map:string, positive_map:string) -> number
+        getInputMappingValueReleased(map:string) -> number
+        getInputMappingValuePressedOnce(map:string) -> number
+        getInputMappingValuePressed(map:string) -> number
+        getInputMappingValueReleasedOnce(map:string) -> number
 
 
-### Input.isKeyReleased()
+### Input.isKeyReleased(key:Keyboard) -> boolean
+"isKeyReleased" function check if a given key is released. If it is released it will return true.
+For other cased it will return false.
 
-### Input.isKeyPressedOnce()
+### Input.isKeyPressedOnce(key:Keyboard) -> boolean
+"isKeyPressedOnce" function check if a given key is pressed once. If it is pressed once it will return true.
+For other cased it will return false.
 
-### Input.isKeyPressed()
+### Input.isKeyPressed(key:Keyboard) -> boolean
+"isKeyPressed" function check if a given key is pressed. If it is pressed it will return true.
+For other cased it will return false.
 
-### Input.isKeyReleasedOnce()
+### Input.isKeyReleasedOnce(key:Keyboard) -> boolean
+"isKeyReleasedOnce" function check if a given key is released once. If it is released once it will return true.
+For other cased it will return false.
 
-### Input.isMouseButtonReleased()
+### Input.isMouseButtonReleased(mb:MouseButtons) -> boolean
+"isMouseButtonReleased" function check if a given mouse button is released. If it is released it will return true.
+For other cased it will return false.
 
-### Input.isMouseButtonPressedOnce()
+### Input.isMouseButtonPressedOnce(mb:MouseButtons) -> boolean
+"isMouseButtonPressedOnce" function check if a given mouse button is pressed once. If it is pressed once it will return true.
+For other cased it will return false.
 
-### Input.isMouseButtonPressed()
+### Input.isMouseButtonPressed(mb:MouseButtons) -> boolean
+"isMouseButtonPressed" function check if a given mouse button is pressed. If it is pressed it will return true.
+For other cased it will return false.
 
-### Input.isMouseButtonReleasedOnce()
+### Input.isMouseButtonReleasedOnce(mb:MouseButtons) -> boolean
+"isMouseButtonReleasedOnce" function check if a given mouse button is released once. If it is released once it will return true.
+For other cased it will return false.
 
-### Input.getPosition()
+### Input.getPosition() -> [number, number]
+"getPosition" will return the absolute position of the pointer's position. Note: It gives the pointers windows position not
+render position. See Render.convertPosition(number, number) -> [number, number] function (TODO: Add in render section)
 
-### Input.getRelative()
+### Input.getRelative() -> [number, number]
+"getRelative()" return the pointer's relative or velocity.
 
-### Input.getMouseWheel()
+### Input.getMouseWheel() -> [number, number]
+"getMouseWheel" return the mouse wheel's value. Note: Up -1.0 Down 1.0 for the y value. 
 
-### Input.setGrab()
+### Input.setGrab(grab:bool) -> void
+"setGrab" sets the input grab state if true the pointer's icon will disapear and it is bound to the window.
+If false the point the icon with be visible and the pointer will not be bound by the window.
 
-### Input.getGrab()
+### Input.getGrab() -> boolean
+"getGrab" will return the currently grab state. Either true if grab is enabled or false if grab is disabled.
 
-### Input.toggleGrab()
+### Input.toggleGrab() -> void
+"toggleGrab" this will allow input grab to be toggle. I uses this quite a bit in demo's. 
 
-### Input.isInputMappingReleased()
+### Input.isInputMappingReleased(map:string) -> boolean
 
-### Input.isInputMappingPressedOnce()
+### Input.isInputMappingPressedOnce(map:string) -> boolean
 
-### Input.isInputMappingPressed()
+### Input.isInputMappingPressed(map:string) -> boolean
 
-### Input.isInputMappingReleasedOnce()
+### Input.isInputMappingReleasedOnce(map:string) -> boolean
 
-### Input.getInputMappingAxisReleased()
+### Input.getInputMappingAxisReleased(negative_map:string, positive_map:string) -> number
 
-### Input.getInputMappingAxisPressedOnce()
+### Input.getInputMappingAxisPressedOnce(negative_map:string, positive_map:string) -> number
 
-### Input.getInputMappingAxisPressed()
+### Input.getInputMappingAxisPressed(negative_map:string, positive_map:string) -> number
 
-### Input.getInputMappingAxisReleasedOnce()
+### Input.getInputMappingAxisReleasedOnce(negative_map:string, positive_map:string) -> number
 
-### Input.getInputMappingValueReleased()
+### Input.getInputMappingValueReleased(map:string) -> number
 
-### Input.getInputMappingValuePressedOnce()
+### Input.getInputMappingValuePressedOnce(map:string) -> number
 
-### Input.getInputMappingValuePressed()
+### Input.getInputMappingValuePressed(map:string) -> number
 
-### Input.getInputMappingValueReleasedOnce()
-
+### Input.getInputMappingValueReleasedOnce(map:string) -> number
 
 ## Gamepad
 
