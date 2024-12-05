@@ -62,22 +62,28 @@ yet but soon. I do how ever have a example of how they will be used with in the 
 ## Application Interface Functions
 
 ### App.getWidth()
+
 This will return the windows width. Note: this won't return the renders width. See Render.getWidth().
 
 ### App.getHeight()
+
 This will return the windows height. Note: this won't return the renders height. See Render.getHeight().
 
 ### App.getAspect()
+
 This will return the window aspect ratio.
 
 ### App.exit()
+
 This will allow the applicaton to exit from with in a script.
 
 ### App.getWindow()
+
 This will return the SDL_Window* pointer. Note: This might get removed because I'm not planning to add in direct SDL2
 access in lua because its too lowlevel.
 
 ### App.getContext()
+
 This will return the SDL_GLContext pointer. Note: This might get removed because I'm not planning to add in direct SDL2
 access in lua because its too lowlevel.
 
@@ -379,103 +385,129 @@ The input interface contains all input functions that a user (game developer) ca
 ## Input Interface Functions
 
 ### Input.isKeyReleased(key:Keyboard) -> boolean
+
 "isKeyReleased" function check if a given key is released. If it is released it will return true.
 For other cased it will return false.
 
 ### Input.isKeyPressedOnce(key:Keyboard) -> boolean
+
 "isKeyPressedOnce" function check if a given key is pressed once. If it is pressed once it will return true.
 For other cased it will return false.
 
 ### Input.isKeyPressed(key:Keyboard) -> boolean
+
 "isKeyPressed" function check if a given key is pressed. If it is pressed it will return true.
 For other cased it will return false.
 
 ### Input.isKeyReleasedOnce(key:Keyboard) -> boolean
+
 "isKeyReleasedOnce" function check if a given key is released once. If it is released once it will return true.
 For other cased it will return false.
 
 ### Input.isMouseButtonReleased(mb:MouseButtons) -> boolean
+
 "isMouseButtonReleased" function check if a given mouse button is released. If it is released it will return true.
 For other cased it will return false.
 
 ### Input.isMouseButtonPressedOnce(mb:MouseButtons) -> boolean
+
 "isMouseButtonPressedOnce" function check if a given mouse button is pressed once. If it is pressed once it will return true.
 For other cased it will return false.
 
 ### Input.isMouseButtonPressed(mb:MouseButtons) -> boolean
+
 "isMouseButtonPressed" function check if a given mouse button is pressed. If it is pressed it will return true.
 For other cased it will return false.
 
 ### Input.isMouseButtonReleasedOnce(mb:MouseButtons) -> boolean
+
 "isMouseButtonReleasedOnce" function check if a given mouse button is released once. If it is released once it will return true.
 For other cased it will return false.
 
 ### Input.getPosition() -> [number, number]
+
 "getPosition" will return the absolute position of the pointer's position. Note: It gives the pointers windows position not
 render position. See Render.convertPosition(number, number) -> [number, number] function (TODO: Add in render section)
 
 ### Input.getRelative() -> [number, number]
+
 "getRelative()" return the pointer's relative or velocity.
 
 ### Input.getMouseWheel() -> [number, number]
+
 "getMouseWheel" return the mouse wheel's value. Note: Up -1.0 Down 1.0 for the y value. 
 
 ### Input.setGrab(grab:bool) -> void
+
 "setGrab" sets the input grab state if true the pointer's icon will disapear and it is bound to the window.
 If false the point the icon with be visible and the pointer will not be bound by the window.
 
 ### Input.getGrab() -> boolean
+
 "getGrab" will return the currently grab state. Either true if grab is enabled or false if grab is disabled.
 
 ### Input.toggleGrab() -> void
+
 "toggleGrab" this will allow input grab to be toggle. I uses this quite a bit in demo's. 
 
 ### Input.isInputMappingReleased(map:string) -> boolean
+
 "isInputMappingReleased" function check if a given input map is released. If it is released it will return true.
 For other cased it will return false.
 
 ### Input.isInputMappingPressedOnce(map:string) -> boolean
+
 "isInputMappingReleased" function check if a given input map is pressed once. If it is pressed once it will return true.
 For other cased it will return false.
 
 ### Input.isInputMappingPressed(map:string) -> boolean
+
 "isInputMappingReleased" function check if a given input map is pressed. If it is pressed it will return true.
 For other cased it will return false.
 
 ### Input.isInputMappingReleasedOnce(map:string) -> boolean
+
 "isInputMappingReleased" function check if a given input map is released once. If it is released once it will return true.
 For other cased it will return false.
 
 ### Input.getInputMappingAxisReleased(negative_map:string, positive_map:string) -> number
+
 "getInputMappingAxisReleased" function will check between 2 different input maps negative and positive map are released.
 If negative is released and positive isn't then return -1. If negative isn't and positive is released then return 1. If they
 both aren't released or they are released return 0.
 
 ### Input.getInputMappingAxisPressedOnce(negative_map:string, positive_map:string) -> number
+
 "getInputMappingAxisPressedOnce" function will check between 2 different input maps negative and positive map are pressed once.
 If negative is pressed once and positive isn't then return -1. If negative isn't and positive is pressed once then return 1. If they
 both aren't pressed once or they are pressed once return 0.
 
 ### Input.getInputMappingAxisPressed(negative_map:string, positive_map:string) -> number
+
 "getInputMappingAxisPressed" function will check between 2 different input maps negative and positive map are pressed.
 If negative is pressed and positive isn't then return -1. If negative isn't and positive is pressed then return 1. If they
 both aren't pressed or they are pressed return 0.
 
 ### Input.getInputMappingAxisReleasedOnce(negative_map:string, positive_map:string) -> number
+
 "getInputMappingAxisReleasedOnce" function will check between 2 different input maps negative and positive map are released once.
 If negative is released once and positive isn't then return -1. If negative isn't and positive is released once then return 1. If they
 both aren't released once or they are released once return 0.
 
 ### Input.getInputMappingValueReleased(map:string) -> number
+
 "getInputMappingValueReleased" function will return a number between 0 -> 1 if the mapping is released.
 
 ### Input.getInputMappingValuePressedOnce(map:string) -> number
+
 "getInputMappingValuePressedOnce" function will return a number between 0 -> 1 if the mapping is pressed once.
 
 ### Input.getInputMappingValuePressed(map:string) -> number
+
 "getInputMappingValuePressed" function will return a number between 0 -> 1 if the mapping is pressed.
 
 ### Input.getInputMappingValueReleasedOnce(map:string) -> number
+
 "getInputMappingValueReleasedOnce" function will return a number between 0 -> 1 if the mapping is released once.
 
 ## Gamepad
@@ -625,45 +657,103 @@ This section will describe the function in the GamepadPlayer* interfaces were *=
 
 ### GamePlayer*.getLeftAxis() -> [number, number]
 
+"getLeftAxis" function return the axis of the left thumb stick. Both x and y can have values between -1.0 to 1.0.
+
 ### GamePlayer*.getRightAxis() -> [number, number]
+
+"getRightAxis" function return the axis of the right thumb stick. Both x and y can have values between -1.0 to 1.0.
 
 ### GamePlayer*.getLeftTriggerAxis() -> number
 
+"getLeftTriggerAxis" function return the left trigger. The left trigger can have values between 0 to 1.
+
 ### GamePlayer*.getRightTriggerAxis() -> number
+
+"getLeftTriggerAxis" function return the right trigger. The right trigger can have values between 0 to 1.
 
 ### GamePlayer*.isButtonRelease(cb:ControllerButton) -> boolean
 
+"isButtonRelease" function check if a given controller button is released. If it is released it will return true.
+For other cased it will return false.
+
 ### GamePlayer*.isButtonPressedOnce(cb:ControllerButton) -> boolean
+
+"isButtonPressedOnce" function check if a given controller button is pressed once. If it is pressed once it will return true.
+For other cased it will return false.
 
 ### GamePlayer*.isButtonPressed(cb:ControllerButton) -> boolean
 
+"isButtonPressed" function check if a given controller button is pressed. If it is pressed it will return true.
+For other cased it will return false.
+
 ### GamePlayer*.isButtonReleaseOnce(cb:ControllerButton) -> boolean
+
+"isButtonReleaseOnce" function check if a given controller button is released once. If it is released once it will return true.
+For other cased it will return false.
 
 ### GamePlayer*.isControllerConnect() -> boolean
 
+"isControllerConnect" check if a given controller is connected to the computer.
+
 ### GamePlayer*.isInputMappingReleased(map:string) -> boolean
+
+"isInputMappingReleased" function check if a given controller input mapping is released. If it is released it will return true.
+For other cased it will return false.
 
 ### GamePlayer*.isInputMappingPressedOnce(map:string) -> boolean
 
+"isInputMappingPressedOnce" function check if a given controller input mapping is pressed once. If it is pressed once it will return true.
+For other cased it will return false.
+
 ### GamePlayer*.isInputMappingPressed(map:string) -> boolean
+
+"isInputMappingPressed" function check if a given controller input mapping is pressed. If it is pressed it will return true.
+For other cased it will return false.
 
 ### GamePlayer*.isInputMappingReleasedOnce(map:string) -> boolean
 
+"isInputMappingReleasedOnce" function check if a given controller input mapping is released once. If it is released once it will return true.
+For other cased it will return false.
+
 ### GamePlayer*.getInputMappingAxisRelease(negative:string, positive:string) -> number
+
+"getInputMappingAxisReleased" function will check between 2 different gamepad input maps negative and positive map are released.
+If negative is released and positive isn't then return -1. If negative isn't and positive is released then return 1. If they
+both aren't released or they are released return 0.
 
 ### GamePlayer*.getInputMappingAxisPressedOnce(negative:string, positive:string) -> number
 
+"getInputMappingAxisPressedOnce" function will check between 2 different gamepad input maps negative and positive map are pressed once.
+If negative is pressed once and positive isn't then return -1. If negative isn't and positive is pressed once then return 1. If they
+both aren't pressed once or they are pressed once return 0.
+
 ### GamePlayer*.getInputMappingAxisPressed(negative:string, positive:string) -> number
+
+"getInputMappingAxisPressed" function will check between 2 different gamepad input maps negative and positive map are pressed.
+If negative is pressed and positive isn't then return -1. If negative isn't and positive is pressed then return 1. If they
+both aren't pressed or they are pressed return 0.
 
 ### GamePlayer*.getInputMappingAxisReleaseOnce(negative:string, positive:string) -> number
 
+"getInputMappingAxisReleasedOnce" function will check between 2 different gamepad input maps negative and positive map are released once.
+If negative is released once and positive isn't then return -1. If negative isn't and positive is released once then return 1. If they
+both aren't released once or they are released once return 0.
+
 ### GamePlayer*.getInputMappingValueRelease(map:string) -> number
+
+"getInputMappingValueReleased" function will return a number between 0 -> 1 if the gamepad mapping is released.
 
 ### GamePlayer*.getInputMappingValuePressedOnce(map:string) -> number
 
+"getInputMappingValueReleased" function will return a number between 0 -> 1 if the gamepad mapping is pressed once.
+
 ### GamePlayer*.getInputMappingValuePressed(map:string) -> number
 
+"getInputMappingValueReleased" function will return a number between 0 -> 1 if the gamepad mapping is pressed.
+
 ### GamePlayer*.getInputMappingValueReleaseOnce(map:string) -> number
+
+"getInputMappingValueReleased" function will return a number between 0 -> 1 if the gamepad mapping is released once.
 
 
 ## Render
