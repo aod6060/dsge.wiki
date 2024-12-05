@@ -58,6 +58,9 @@ yet but soon. I do how ever have a example of how they will be used with in the 
         getWindow() -> SDL_Window*
         getContext() -> SDL_GLContext
 
+
+## Application Interface Functions
+
 ### App.getWidth()
 This will return the windows width. Note: this won't return the renders width. See Render.getWidth().
 
@@ -373,6 +376,8 @@ The input interface contains all input functions that a user (game developer) ca
         getInputMappingValueReleasedOnce(map:string) -> number
 
 
+## Input Interface Functions
+
 ### Input.isKeyReleased(key:Keyboard) -> boolean
 "isKeyReleased" function check if a given key is released. If it is released it will return true.
 For other cased it will return false.
@@ -474,6 +479,192 @@ both aren't released once or they are released once return 0.
 "getInputMappingValueReleasedOnce" function will return a number between 0 -> 1 if the mapping is released once.
 
 ## Gamepad
+
+The ControllerButton contains all of the possible buttons a gamepad contains. Note: every controller under this enum
+is treated like an xbox controller.
+
+    enum ControllerButton
+        CB_INVALID
+        CB_A
+        CB_B
+        CB_X
+        CB_Y
+        CB_BACK
+        CB_GUIDE
+        CB_START
+        CB_LEFTSTICK
+        CB_RIGHTSTICK
+        CB_LEFTSHOULDER
+        CB_RIGHTSHOULDER
+        CB_DPAD_UP
+        CB_DPAD_DOWN
+        CB_DPAD_LEFT
+        CB_DPAD_RIGHT
+        CB_MISC1
+        CB_PADDLE1
+        CB_PADDLE2
+        CB_PADDLE3
+        CB_PADDLE4
+        CB_TOUCHPAD
+
+DSGE allows up the 4 players so therefore allows up to 4 controllers to be access. To get access to a
+controller in DSGE you'll be using these interfaces.
+
+1. GamepadPlayer1
+2. GamepadPlayer2
+3. GamepadPlayer3
+4. GamepadPlayer4
+
+Here are the interfaces for each on the gamepads.
+
+### Player 1
+
+    interface GamepadPlayer1
+        getLeftAxis() -> [number, number]
+        getRightAxis() -> [number, number]
+        getLeftTriggerAxis() -> number
+        getRightTriggerAxis() -> number
+        isButtonRelease(cb:ControllerButton) -> boolean
+        isButtonPressedOnce(cb:ControllerButton) -> boolean
+        isButtonPressed(cb:ControllerButton) -> boolean
+        isButtonReleaseOnce(cb:ControllerButton) -> boolean
+        isControllerConnect() -> boolean
+        isInputMappingReleased(map:string) -> boolean
+        isInputMappingPressedOnce(map:string) -> boolean
+        isInputMappingPressed(map:string) -> boolean
+        isInputMappingReleasedOnce(map:string) -> boolean
+        getInputMappingAxisRelease(negative:string, positive:string) -> number
+        getInputMappingAxisPressedOnce(negative:string, positive:string) -> number
+        getInputMappingAxisPressed(negative:string, positive:string) -> number
+        getInputMappingAxisReleaseOnce(negative:string, positive:string) -> number
+        getInputMappingValueRelease(map:string) -> number
+        getInputMappingValuePressedOnce(map:string) -> number
+        getInputMappingValuePressed(map:string) -> number
+        getInputMappingValueReleaseOnce(map:string) -> number
+
+
+### Player 2
+
+    interface GamepadPlayer2
+        getLeftAxis() -> [number, number]
+        getRightAxis() -> [number, number]
+        getLeftTriggerAxis() -> number
+        getRightTriggerAxis() -> number
+        isButtonRelease(cb:ControllerButton) -> boolean
+        isButtonPressedOnce(cb:ControllerButton) -> boolean
+        isButtonPressed(cb:ControllerButton) -> boolean
+        isButtonReleaseOnce(cb:ControllerButton) -> boolean
+        isControllerConnect() -> boolean
+        isInputMappingReleased(map:string) -> boolean
+        isInputMappingPressedOnce(map:string) -> boolean
+        isInputMappingPressed(map:string) -> boolean
+        isInputMappingReleasedOnce(map:string) -> boolean
+        getInputMappingAxisRelease(negative:string, positive:string) -> number
+        getInputMappingAxisPressedOnce(negative:string, positive:string) -> number
+        getInputMappingAxisPressed(negative:string, positive:string) -> number
+        getInputMappingAxisReleaseOnce(negative:string, positive:string) -> number
+        getInputMappingValueRelease(map:string) -> number
+        getInputMappingValuePressedOnce(map:string) -> number
+        getInputMappingValuePressed(map:string) -> number
+        getInputMappingValueReleaseOnce(map:string) -> number
+
+### Player 3
+
+    interface GamepadPlayer3
+        getLeftAxis() -> [number, number]
+        getRightAxis() -> [number, number]
+        getLeftTriggerAxis() -> number
+        getRightTriggerAxis() -> number
+        isButtonRelease(cb:ControllerButton) -> boolean
+        isButtonPressedOnce(cb:ControllerButton) -> boolean
+        isButtonPressed(cb:ControllerButton) -> boolean
+        isButtonReleaseOnce(cb:ControllerButton) -> boolean
+        isControllerConnect() -> boolean
+        isInputMappingReleased(map:string) -> boolean
+        isInputMappingPressedOnce(map:string) -> boolean
+        isInputMappingPressed(map:string) -> boolean
+        isInputMappingReleasedOnce(map:string) -> boolean
+        getInputMappingAxisRelease(negative:string, positive:string) -> number
+        getInputMappingAxisPressedOnce(negative:string, positive:string) -> number
+        getInputMappingAxisPressed(negative:string, positive:string) -> number
+        getInputMappingAxisReleaseOnce(negative:string, positive:string) -> number
+        getInputMappingValueRelease(map:string) -> number
+        getInputMappingValuePressedOnce(map:string) -> number
+        getInputMappingValuePressed(map:string) -> number
+        getInputMappingValueReleaseOnce(map:string) -> number
+
+### Player 4
+
+    interface GamepadPlayer4
+        getLeftAxis() -> [number, number]
+        getRightAxis() -> [number, number]
+        getLeftTriggerAxis() -> number
+        getRightTriggerAxis() -> number
+        isButtonRelease(cb:ControllerButton) -> boolean
+        isButtonPressedOnce(cb:ControllerButton) -> boolean
+        isButtonPressed(cb:ControllerButton) -> boolean
+        isButtonReleaseOnce(cb:ControllerButton) -> boolean
+        isControllerConnect() -> boolean
+        isInputMappingReleased(map:string) -> boolean
+        isInputMappingPressedOnce(map:string) -> boolean
+        isInputMappingPressed(map:string) -> boolean
+        isInputMappingReleasedOnce(map:string) -> boolean
+        getInputMappingAxisRelease(negative:string, positive:string) -> number
+        getInputMappingAxisPressedOnce(negative:string, positive:string) -> number
+        getInputMappingAxisPressed(negative:string, positive:string) -> number
+        getInputMappingAxisReleaseOnce(negative:string, positive:string) -> number
+        getInputMappingValueRelease(map:string) -> number
+        getInputMappingValuePressedOnce(map:string) -> number
+        getInputMappingValuePressed(map:string) -> number
+        getInputMappingValueReleaseOnce(map:string) -> number
+
+
+## Gamepad Interface Functions
+
+This section will describe the function in the GamepadPlayer* interfaces were *=[1-4].
+
+### GamePlayer*.getLeftAxis() -> [number, number]
+
+### GamePlayer*.getRightAxis() -> [number, number]
+
+### GamePlayer*.getLeftTriggerAxis() -> number
+
+### GamePlayer*.getRightTriggerAxis() -> number
+
+### GamePlayer*.isButtonRelease(cb:ControllerButton) -> boolean
+
+### GamePlayer*.isButtonPressedOnce(cb:ControllerButton) -> boolean
+
+### GamePlayer*.isButtonPressed(cb:ControllerButton) -> boolean
+
+### GamePlayer*.isButtonReleaseOnce(cb:ControllerButton) -> boolean
+
+### GamePlayer*.isControllerConnect() -> boolean
+
+### GamePlayer*.isInputMappingReleased(map:string) -> boolean
+
+### GamePlayer*.isInputMappingPressedOnce(map:string) -> boolean
+
+### GamePlayer*.isInputMappingPressed(map:string) -> boolean
+
+### GamePlayer*.isInputMappingReleasedOnce(map:string) -> boolean
+
+### GamePlayer*.getInputMappingAxisRelease(negative:string, positive:string) -> number
+
+### GamePlayer*.getInputMappingAxisPressedOnce(negative:string, positive:string) -> number
+
+### GamePlayer*.getInputMappingAxisPressed(negative:string, positive:string) -> number
+
+### GamePlayer*.getInputMappingAxisReleaseOnce(negative:string, positive:string) -> number
+
+### GamePlayer*.getInputMappingValueRelease(map:string) -> number
+
+### GamePlayer*.getInputMappingValuePressedOnce(map:string) -> number
+
+### GamePlayer*.getInputMappingValuePressed(map:string) -> number
+
+### GamePlayer*.getInputMappingValueReleaseOnce(map:string) -> number
+
 
 ## Render
 
